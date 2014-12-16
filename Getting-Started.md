@@ -1,6 +1,3 @@
-## Getting Started
-
-
 ###Create a View Model
 
 For our example, let's assume we have a document type with the alias `BlogEntry` set up with the following properties:
