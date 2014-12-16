@@ -12,22 +12,22 @@ Note that the corresponding Umbraco data types are for the type _editors_, not n
 
 | | Checkbox List | Color Picker | Content Picker | Date/Time | Date | Dictionary Picker | Dropdown list multiple, publish keys | Dropdown list multiple | Dropdown List, publishing keys | Dropdown list | Folder Browser | Image Cropper | Integer | Macro Container | Media Picker | Member Picker | Multi-Node Tree Picker | Multiple Textstring | No edit | Picker Relations | Radiobutton list | Related Links | Slider | Tags | Textbox Multiple | Textbox | TinyMCE v3 wysiwyg | Ultimate Picker | UltraSimpleEditor | Umbraco Usercontrol Wrapper | Upload field | XPath CheckBoxList | XPath DropDownList |
 |--|--|--|--|
-| `System.Boolean` (`bool`) | | | |
-| `System.Byte` (`byte`) |  | | |
-| `System.SByte` (`sbyte`) | | | |
-| `System.Char` (`sbyte`) | | | |
-| `System.Decimal` (`decimal`) | | | |
-| `System.Double` (`double`) | | | |
-| `System.Single` (`float`) | | | |
-| `System.Int16` (`short`) | | | |
-| `System.UInt16` (`ushort`) | | | |
-| `System.Int32` (`int`) | | | |
-| `System.UInt32` (`uint`) | | | |
-| `System.Int64` (`long`) | | | |
-| `System.UInt64` (`ulong`) | | | |
-| `System.String` (`string`) | | | |
-| `System.Object` | | | |
-| `System.DateTime` | | | | :newmoon:
+| `System.Boolean` (`bool`) | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | |
+| `System.Byte` (`byte`) | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | |
+| `System.SByte` (`sbyte`) | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | |
+| `System.Char` (`sbyte`) | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | |
+| `System.Decimal` (`decimal`) | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | |
+| `System.Double` (`double`) | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | |
+| `System.Single` (`float`) | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | |
+| `System.Int16` (`short`) | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | |
+| `System.UInt16` (`ushort`) | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | |
+| `System.Int32` (`int`) | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | |
+| `System.UInt32` (`uint`) | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | |
+| `System.Int64` (`long`) | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | |
+| `System.UInt64` (`ulong`) | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | |
+| `System.String` (`string`) | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | |
+| `System.Object` | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | |
+| `System.DateTime` | | | | :newmoon: | :newmoon: | | | | | | | | | | | | | | | | | | | | | | | | | | | | |
 
 ## Numeric types
 
