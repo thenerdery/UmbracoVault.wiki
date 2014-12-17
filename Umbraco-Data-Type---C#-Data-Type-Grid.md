@@ -2,15 +2,15 @@ Below is a list of supported built-in Umbraco property editors with the supporte
 
 When in doubt or running into issues, _anything_ will map to `System.String` so you can use that to assist in debugging.
 
-## Basic Data Types 
+## Recommended Basic Data Type Mappings
 
 | Property Editor | Recommended .Net Types | Notes |
 | ---------------- | --------------------- | ----- |
-| Checkbox List |  |
-| Color Picker |  | 
-| Content Picker | 
-| Date/Time |  |
-| Date |  |
+| Checkbox List | `System.String[]` | Umbraco publishes actual values of checked items, not their prevalue IDs |
+| Color Picker | `System.String` | Would like to add support for `System.Drawing.Color`
+| Content Picker | [Other ORM Objects]()<br/>`System.Int32` | `int` value will store document ID |
+| Date/Time | `System.DateTime` |
+| Date | `System.DateTime` |
 | Dictionary Picker |  |
 | Dropdown list multiple, publish keys |  |
 | Dropdown list multiple |  |
@@ -18,22 +18,22 @@ When in doubt or running into issues, _anything_ will map to `System.String` so 
 | Dropdown list |  |
 | Folder Browser |  |
 | Image Cropper |  |
-| Integer |  |
+| Integer | `System.Int32` | Only allows for ints. Other types don't support the full ranges with this editor or allow floating point values. |
 | Macro Container |  |
-| Media Picker |  |
+| Media Picker | [Other ORM Media Objects]()<br/>`System.Int32` | `int` value will store media ID |
 | Member Picker |  |
 | Multi-Node Tree Picker |  |
-| Multiple Textstring |  |
+| Multiple Textstring | `System.String` |
 | No edit |  |
 | Picker Relations |  |
 | Radiobutton list |  |
-| Related Links  |  |
+| Related Links |  |
 | Slider |  |
-| Tags |  |
-| Textbox Multiple |  |
-| Textbox |  |
+| Tags | `System.String[]` |
+| Textbox Multiple | `System.String` `System.Web.HtmlString`|
+| Textbox | `System.String` `System.Web.HtmlString` |
 | True/false (Ja/Nej) | `System.Boolean` | Other fields can map but must contain the value `true` or `1` | 
-| TinyMCE v3 wysiwyg | `System.String` | Eventually will add support for `System.Web.HtmlString` |
+| TinyMCE v3 wysiwyg | `System.HtmlString` `System.String` | |
 | Ultimate Picker |  |
 | UltraSimpleEditor |  |
 | Umbraco Usercontrol Wrapper |  |
@@ -41,35 +41,6 @@ When in doubt or running into issues, _anything_ will map to `System.String` so 
 | XPath CheckBoxList |  |
 | XPath DropDownList |  |
 
-## Numeric types
-
-* Byte
-  * Numeric
-  * Text Field
-* Decimal
-  * Text Field
-* Double
-  * Text Field
-* Float
-  * Text Field
-* Int
-  * Numeric
-  * Text Field
-* Long
-  * Text Field
-* SByte
-  * Numeric
-  * Text Field
-* Short
-  * Numeric
-  * Text Field
-* UInt
-  * Text Field
-* ULong
-  * Text Field
-* UShort
-  * Numeric
-  * Text Field
 
 ## Text types
 
@@ -117,4 +88,4 @@ Note that these are documented for Umbraco _property editors_. Meaning, they do 
 
 It is possible to create your own TypeHandlers to fill in any gaps or add additional support. Please see [Extending Vault]() for additional information on how to do this. Please also feel free to send a pull request or report an issue for any requests for adding additional support.
 
-Lastly, the list is not necessarily comprehensive. Data Type editors may be paresable to other .Net types, but these are the types that are supported and tested by the team. Any issues with the translation from type editor value to object should be reported as an issue. 
+Lastly, the list is not necessarily comprehensive. Data Type editors may be paresable to other .Net types, but these are the types that are recommended, supported and tested by the team. Type editors have been created for all basic `System` namespace built-in data types. (e.g., `long`, `ulong`, `float`, etc.) Any issues with the translation from type editor value to object should be reported as an issue. For example, `System.Char` can be a type mapped, but none of the built in editors support functionality to limit content editors to only enter 1 character. 
