@@ -8,8 +8,6 @@ It is possible to create your own TypeHandlers to fill in any gaps. Please see <
 
 Note that the corresponding Umbraco data types are for the type _editors_, not necessarily the same names as the default data type objects that come pre-installed with a vanilla Umbraco instance.
 
-
-
 | | Checkbox List | Color Picker | Content Picker | Date/Time | Date | Dictionary Picker | Dropdown list multiple, publish keys | Dropdown list multiple | Dropdown List, publishing keys | Dropdown list | Folder Browser | Image Cropper | Integer | Macro Container | Media Picker | Member Picker | Multi-Node Tree Picker | Multiple Textstring | No edit | Picker Relations | Radiobutton list | Related Links | Slider | Tags | Textbox Multiple | Textbox | TinyMCE v3 wysiwyg | Ultimate Picker | UltraSimpleEditor | Umbraco Usercontrol Wrapper | Upload field | XPath CheckBoxList | XPath DropDownList |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | `System.Boolean` (`bool`) | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | |
@@ -27,7 +25,7 @@ Note that the corresponding Umbraco data types are for the type _editors_, not n
 | `System.UInt64` (`ulong`) | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | |
 | `System.String` (`string`) | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | |
 | `System.Object` | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | |
-| `System.DateTime` | | | | :newmoon: | :newmoon: | | | | | | | | | | | | | | | | | | | | | | | | | | | | |
+| `System.DateTime` | | | | :black_small_square: | :black_small_square: | | | | | | | | | | | | | | | | | | | | | | | | | | | | |
 
 ## Numeric types
 
