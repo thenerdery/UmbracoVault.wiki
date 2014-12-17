@@ -1,37 +1,48 @@
-Below is a list of supported .NET types, with the supported Umbraco types underneath. Each listed .NET type will be automatically mapped to a model if the associated Umbraco property type is one of the types listed below it. Umbraco types are only supported if they are able to correctly contain all possible values of the .NET type. This is why several of the numeric types do not list numeric as a supported type.
+Below is a list of supported built-in Umbraco property editors with the supported .Net types that we support and recommend mapping them to. Some specific .Net types are not fully supported due to limitations in type editor functionality or backing storage fields in Umbraco. These are called out where known, but may not be completely comprehensive.
 
-It is possible to create your own TypeHandlers to fill in any gaps. Please see <Extending Vault> for additional information on how to do this.
+When in doubt or running into issues, _anything_ will map to `System.String` so you can use that to assist in debugging.
 
-## Basic Types
+## Basic Data Types 
 
-<http://msdn.microsoft.com/en-us/library/ya5y69ds(v=vs.90).aspx>
-
-Note that the corresponding Umbraco data types are for the type _editors_, not necessarily the same names as the default data type objects that come pre-installed with a vanilla Umbraco instance.
-
-| | Checkbox List | Color Picker | Content Picker | Date/Time | Date | Dictionary Picker | Dropdown list multiple, publish keys | Dropdown list multiple | Dropdown List, publishing keys | Dropdown list | Folder Browser | Image Cropper | Integer | Macro Container | Media Picker | Member Picker | Multi-Node Tree Picker | Multiple Textstring | No edit | Picker Relations | Radiobutton list | Related Links | Slider | Tags | Textbox Multiple | Textbox | TinyMCE v3 wysiwyg | Ultimate Picker | UltraSimpleEditor | Umbraco Usercontrol Wrapper | Upload field | XPath CheckBoxList | XPath DropDownList |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `System.Boolean` (`bool`) | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | |
-| `System.Byte` (`byte`) | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | |
-| `System.SByte` (`sbyte`) | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | |
-| `System.Char` (`sbyte`) | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | |
-| `System.Decimal` (`decimal`) | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | |
-| `System.Double` (`double`) | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | |
-| `System.Single` (`float`) | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | |
-| `System.Int16` (`short`) | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | |
-| `System.UInt16` (`ushort`) | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | |
-| `System.Int32` (`int`) | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | |
-| `System.UInt32` (`uint`) | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | |
-| `System.Int64` (`long`) | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | |
-| `System.UInt64` (`ulong`) | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | |
-| `System.String` (`string`) | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | |
-| `System.Object` | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | |
-| `System.DateTime` | | | | :black_small_square: | :black_small_square: | | | | | | | | | | | | | | | | | | | | | | | | | | | | |
+| Property Editor | Recommended .Net Types | Notes |
+| ---------------- | --------------------- | ----- |
+| Checkbox List |  |
+| Color Picker |  | 
+| Content Picker | 
+| Date/Time |  |
+| Date |  |
+| Dictionary Picker |  |
+| Dropdown list multiple, publish keys |  |
+| Dropdown list multiple |  |
+| Dropdown List, publishing keys |  |
+| Dropdown list |  |
+| Folder Browser |  |
+| Image Cropper |  |
+| Integer |  |
+| Macro Container |  |
+| Media Picker |  |
+| Member Picker |  |
+| Multi-Node Tree Picker |  |
+| Multiple Textstring |  |
+| No edit |  |
+| Picker Relations |  |
+| Radiobutton list |  |
+| Related Links  |  |
+| Slider |  |
+| Tags |  |
+| Textbox Multiple |  |
+| Textbox |  |
+| True/false (Ja/Nej) | `System.Boolean` | Other fields can map but must contain the value `true` or `1` | 
+| TinyMCE v3 wysiwyg | `System.String` | Eventually will add support for `System.Web.HtmlString` |
+| Ultimate Picker |  |
+| UltraSimpleEditor |  |
+| Umbraco Usercontrol Wrapper |  |
+| Upload field |  |
+| XPath CheckBoxList |  |
+| XPath DropDownList |  |
 
 ## Numeric types
 
-* Bool
-  * Checkbox
-  * Text Field (case-insensitive "true" and "1" map as true, any others map as false)
 * Byte
   * Numeric
   * Text Field
@@ -100,4 +111,10 @@ Note that the corresponding Umbraco data types are for the type _editors_, not n
 * enum
   * dropdown
 
+## Notes
 
+Note that these are documented for Umbraco _property editors_. Meaning, they do not necessarily have the same names as the default data type objects that exist in the Umbraco database and come as defaults in a vanilla Umbraco instance. For example, an Umbraco Data Type object of "Dropdown" has a property editor of "Dropdown list" but multiple "Dropdown list" data type objects can be created. We support all instances of data type objects using these given type _editors_. 
+
+It is possible to create your own TypeHandlers to fill in any gaps or add additional support. Please see [Extending Vault]() for additional information on how to do this. Please also feel free to send a pull request or report an issue for any requests for adding additional support.
+
+Lastly, the list is not necessarily comprehensive. Data Type editors may be paresable to other .Net types, but these are the types that are supported and tested by the team. Any issues with the translation from type editor value to object should be reported as an issue. 
