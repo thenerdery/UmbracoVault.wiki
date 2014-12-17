@@ -23,7 +23,7 @@ When in doubt or running into issues, _anything_ will map to `System.String` so 
 | Member Picker |  | Not yet supported |
 | Multi-Node Tree Picker | `IEnumerable<Object>` | Currently only supported with CSV output (not XML output) |
 | Multiple Textstring | `System.String` |  |
-| No edit |  |
+| No edit | Depends on data type | Can vary widly depending on the data type used in this field, as it's typically reserved for specific non-editable data.  |
 | Picker Relations |  |
 | Radiobutton list |  |
 | Related Links |  |
