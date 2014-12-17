@@ -11,18 +11,17 @@ When in doubt or running into issues, _anything_ will map to `System.String` so 
 | Content Picker | [Other ORM Objects]()<br/>`System.Int32` | `int` value will store document ID |
 | Date/Time | `System.DateTime` |
 | Date | `System.DateTime` |
-| Dictionary Picker |  |
-| Dropdown list multiple, publish keys |  |
-| Dropdown list multiple |  |
-| Dropdown List, publishing keys |  |
-| Dropdown list |  |
-| Folder Browser |  |
-| Image Cropper |  |
+| Dictionary Picker | `System.String[]` | Has not yet been tested with an i18n site. Additional work needs to be done to better support multi-language sites. | 
+| Dropdown list multiple, publish keys |  `System.Int32[]` | Umbraco publishes the prevalue IDs which needs lookup to retrieve values. `umbraco.library.GetPreValueAsString(id)` |
+| Dropdown list multiple | `System.String[]` |  |
+| Dropdown List, publishing keys | `System.Int32` | Umbraco publishes the prevalue ID which needs lookup to retrieve value. `umbraco.library.GetPreValueAsString(id)` |
+| Dropdown list | `System.String` |
+| Image Cropper |  | Not yet supported |
 | Integer | `System.Int32` | Only allows for ints. Other types don't support the full ranges with this editor or allow floating point values. |
-| Macro Container |  |
+| Macro Container |  | Not yet supported |
 | Media Picker | [Other ORM Media Objects]()<br/>`System.Int32` | `int` value will store media ID |
-| Member Picker |  |
-| Multi-Node Tree Picker |  |
+| Member Picker |  | Not yet supported |
+| Multi-Node Tree Picker |  |  |
 | Multiple Textstring | `System.String` |
 | No edit |  |
 | Picker Relations |  |
