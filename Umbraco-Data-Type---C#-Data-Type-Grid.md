@@ -21,8 +21,8 @@ When in doubt or running into issues, _anything_ will map to `System.String` so 
 | Macro Container |  | Not yet supported |
 | Media Picker | [Other ORM Media Objects]()<br/>`System.Int32` | `int` value will store media ID |
 | Member Picker |  | Not yet supported |
-| Multi-Node Tree Picker |  |  |
-| Multiple Textstring | `System.String` |
+| Multi-Node Tree Picker | `IEnumerable<Object>` | Currently only supported with CSV output (not XML output) |
+| Multiple Textstring | `System.String` |  |
 | No edit |  |
 | Picker Relations |  |
 | Radiobutton list |  |
