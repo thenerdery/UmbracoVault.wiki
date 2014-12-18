@@ -11,22 +11,22 @@ When in doubt or running into issues, _anything_ will map to `System.String` so 
 | Content Picker | [Other ORM Objects]()<br/>`System.Int32` | `int` value will store document ID |
 | Date/Time | `System.DateTime` |
 | Date | `System.DateTime` |
-| Dictionary Picker | `System.String[]` | Has not yet been tested with an i18n site. Additional work needs to be done to better support multi-language sites. | 
+| Dictionary Picker | `System.String[]` | _Has not yet been tested with an i18n site. Additional work needs to be done to better support multi-language sites._ | 
 | Dropdown list multiple, publish keys |  `System.Int32[]` | Umbraco publishes the prevalue IDs which needs lookup to retrieve values. `umbraco.library.GetPreValueAsString(id)` |
 | Dropdown list multiple | `System.String[]` |  |
 | Dropdown List, publishing keys | `System.Int32` | Umbraco publishes the prevalue ID which needs lookup to retrieve value. `umbraco.library.GetPreValueAsString(id)` |
 | Dropdown list | `System.String` |
-| Image Cropper |  | Not yet supported |
+| Image Cropper |  | _Not yet supported_ |
 | Integer | `System.Int32` | Only allows for ints. Other types don't support the full ranges with this editor or allow floating point values. |
-| Macro Container |  | Not yet supported |
+| Macro Container |  | _Not yet supported_ |
 | Media Picker | [Other ORM Media Objects]()<br/>`System.Int32` | `int` value will store media ID |
-| Member Picker |  | Not yet supported |
+| Member Picker |  | _Not yet supported_ |
 | Multi-Node Tree Picker | `IEnumerable<Object>` | Currently only supported with CSV output (not XML output) |
 | Multiple Textstring | `System.String` |  |
 | No edit | Depends on data type | Can vary widly depending on the data type used in this field, as it's typically reserved for specific non-editable data.  |
-| Radiobutton list |  |
-| Related Links |  |
-| Slider |  |
+| Radiobutton list | `System.Int32` | Umbraco publishes the prevalue ID which needs lookup to retrieve value. `umbraco.library.GetPreValueAsString(id)` |	
+| Related Links |  | _Not yet supported_ |
+| Slider | `System.Int32`<br/>`System.String` | use `int` for single values and `string` for range. Would like to eventually parse range into a Tuple of sorts. |
 | Tags | `System.String[]` |
 | Textbox Multiple | `System.String` `System.Web.HtmlString`|
 | Textbox | `System.String` `System.Web.HtmlString` |
