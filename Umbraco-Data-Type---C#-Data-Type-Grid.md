@@ -9,19 +9,19 @@ When in doubt or running into issues, _anything_ will map to `System.String` so 
 | Checkbox List | `System.String[]` | Umbraco publishes actual values of checked items, not their prevalue IDs |
 | Color Picker | `System.String` | Would like to add support for `System.Drawing.Color`
 | Content Picker | `System.Object`<br/>`System.Int32` | Where Object is an `UmbracoEntity` decorated ORM object. `int` value will store document ID |
-| Date/Time | `System.DateTime` |
-| Date | `System.DateTime` |
+| Date/Time | `System.DateTime` | Content must be parseable in Standard `System.DateTime.Parse(string)` format. |
+| Date | `System.DateTime` | Content must be parseable in Standard `System.DateTime.Parse(string)` format. |
 | Dictionary Picker | `System.String[]` | _Has not yet been tested with an i18n site. Additional work needs to be done to better support multi-language sites._ | 
 | Dropdown list multiple, publish keys |  `System.Int32[]` | Umbraco publishes the prevalue IDs which needs lookup to retrieve values. `umbraco.library.GetPreValueAsString(id)` |
 | Dropdown list multiple | `System.String[]` |  |
 | Dropdown List, publishing keys | `System.Int32` | Umbraco publishes the prevalue ID which needs lookup to retrieve value. `umbraco.library.GetPreValueAsString(id)` |
-| Dropdown list | `System.String` |
+| Dropdown list | `System.String`<br>`System.Enum` | Enum properties can be parsed if decorated with `[UmbracoEnumProperty]` attribute. |
 | Image Cropper |  | _Not yet supported_ |
 | Integer | `System.Int32` | Only allows for ints. Other types don't support the full ranges with this editor or allow floating point values. |
 | Macro Container |  | _Not yet supported_ |
 | Media Picker | `System.Object`<br/>`System.Int32` | Where Object is an `UmbracoMediaEntity` decorated ORM object. `int` value will store the media ID |
 | Member Picker |  | _Not yet supported_ |
-| Multi-Node Tree Picker | `IEnumerable<Object>` | Where Object is an `UmbracoEntity` decorated ORM object. Currently only supported with CSV output (not XML output) |
+| Multi-Node Tree Picker | `IEnumerable<Object>`<br>`System.Int32[]` | Where Object is an `UmbracoEntity` decorated ORM object. Currently only supported with CSV output (not XML output). `int` values will be the document IDs |
 | Multiple Textstring | `System.String` |  |
 | No edit | Depends on data type | Can vary widly depending on the data type used in this field, as it's typically reserved for specific non-editable data.  |
 | Radiobutton list | `System.Int32` | Umbraco publishes the prevalue ID which needs lookup to retrieve value. `umbraco.library.GetPreValueAsString(id)` |
@@ -40,49 +40,8 @@ When in doubt or running into issues, _anything_ will map to `System.String` so 
 | UltraSimpleEditor | `System.Web.HtmlString`<br>`System.String` |
 | Umbraco Usercontrol Wrapper | Depends on data type | You will need to select a type that is appropriate for the output of your editor |
 | Upload field | `System.String` | Will contain a url to the path of the uploaded media item. e.g., `/media/1001/headshot.jpg` |
-| XPath CheckBoxList |  |
-| XPath DropDownList |  |
-
-
-## Text types
-
-* Char
-  * Text Field
-* String
-  * Text Field
-  * RichText
-* HtmlString
-  * Text Field
-  * RichText
-* RichText
-  * RichText
-
-## Array types
-
-* Int32[] or int[]
-  * Text Field of comma-delimited items
-* String[]
-  * Text Field of comma-delimited items
-* IList<T>
-  * Text Field of comma-delimited IDS which can be mapped to a model of type T
-
-## DateTime
-
-* DateTime
-  * Date picker
-  * Date picker with time
-  * Text Field with content in a format supported by [DateTime.Parse](http://msdn.microsoft.com/en-us/library/system.datetime.parse%28v=vs.110%29.aspx)
-
-## Objects
-
-* Plain C# object with properties of supported types
-  * Automatically mapped if used as properties of another type
-  * Can be accessed directly using Vault.Context.GetContentById
-
-## Enums
-
-* enum
-  * dropdown
+| XPath CheckBoxList | `IEnumerable<Object>`<br>`System.Int32[]` | Where Object is an `UmbracoEntity` decorated ORM object. Currently only supported with CSV output (not XML output) |
+| XPath DropDownList | `Object`<br>`System.Int32` | Where Object is an `UmbracoEntity` decorated ORM object. `int` value will be the document ID |
 
 ## Notes
 
