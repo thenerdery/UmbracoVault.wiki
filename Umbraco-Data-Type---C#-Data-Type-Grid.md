@@ -8,7 +8,7 @@ When in doubt or running into issues, _anything_ will map to `System.String` so 
 | ---------------- | --------------------- | ----- |
 | Checkbox List | `System.String[]` | Umbraco publishes actual values of checked items, not their prevalue IDs |
 | Color Picker | `System.String` | Would like to add support for `System.Drawing.Color`
-| Content Picker | [Other ORM Objects]()<br/>`System.Int32` | `int` value will store document ID |
+| Content Picker | `System.Object`<br/>`System.Int32` | Where Object is an `UmbracoEntity` decorated ORM object. `int` value will store document ID |
 | Date/Time | `System.DateTime` |
 | Date | `System.DateTime` |
 | Dictionary Picker | `System.String[]` | _Has not yet been tested with an i18n site. Additional work needs to be done to better support multi-language sites._ | 
@@ -19,23 +19,27 @@ When in doubt or running into issues, _anything_ will map to `System.String` so 
 | Image Cropper |  | _Not yet supported_ |
 | Integer | `System.Int32` | Only allows for ints. Other types don't support the full ranges with this editor or allow floating point values. |
 | Macro Container |  | _Not yet supported_ |
-| Media Picker | [Other ORM Media Objects]()<br/>`System.Int32` | `int` value will store media ID |
+| Media Picker | `System.Object`<br/>`System.Int32` | Where Object is an `UmbracoMediaEntity` decorated ORM object. `int` value will store the media ID |
 | Member Picker |  | _Not yet supported_ |
-| Multi-Node Tree Picker | `IEnumerable<Object>` | Currently only supported with CSV output (not XML output) |
+| Multi-Node Tree Picker | `IEnumerable<Object>` | Where Object is an `UmbracoEntity` decorated ORM object. Currently only supported with CSV output (not XML output) |
 | Multiple Textstring | `System.String` |  |
 | No edit | Depends on data type | Can vary widly depending on the data type used in this field, as it's typically reserved for specific non-editable data.  |
-| Radiobutton list | `System.Int32` | Umbraco publishes the prevalue ID which needs lookup to retrieve value. `umbraco.library.GetPreValueAsString(id)` |	
+| Radiobutton list | `System.Int32` | Umbraco publishes the prevalue ID which needs lookup to retrieve value. `umbraco.library.GetPreValueAsString(id)` |
 | Related Links |  | _Not yet supported_ |
 | Slider | `System.Int32`<br/>`System.String` | use `int` for single values and `string` for range. Would like to eventually parse range into a Tuple of sorts. |
 | Tags | `System.String[]` |
-| Textbox Multiple | `System.String` `System.Web.HtmlString`|
-| Textbox | `System.String` `System.Web.HtmlString` |
+| Textbox Multiple | `System.String` |
+| Textbox | `System.String` |
 | True/false (Ja/Nej) | `System.Boolean` | Other fields can map but must contain the value `true` or `1` | 
-| TinyMCE v3 wysiwyg | `System.HtmlString` `System.String` | |
-| Ultimate Picker |  |
-| UltraSimpleEditor |  |
-| Umbraco Usercontrol Wrapper |  |
-| Upload field |  |
+| TinyMCE v3 wysiwyg | `System.Web.HtmlString` `System.String` | Decorate property with the `RichTextTypeHandler` such that Umbraco Macros within it can be processed. |
+| Ultimate Picker (AutoComplete) | `System.Object`<br>`System.Int32` | Where Object is an `UmbracoEntity` decorated ORM object. `int` value will store the Document ID. |
+| Ultimate Picker (CheckBoxList) | `IEnumerable<Object>`<br>`System.Int32[]` | Where Object is an `UmbracoEntity` decorated ORM object. `int[]` value will store the Document IDs. |
+| Ultimate Picker (DropDownList) |`System.Object`<br>`System.Int32` | Where Object is an `UmbracoEntity` decorated ORM object.  `int` value will store the Document ID.|
+| Ultimate Picker (ListBox) | `IEnumerable<Object>`<br>`System.Int32[]` | `System.Object`<br>`System.Int32` | Where Object is an `UmbracoEntity` decorated ORM object. |
+| Ultimate Picker (RadioButtonList) |`System.Object`<br>`System.Int32` | Where Object is an `UmbracoEntity` decorated ORM object. `int[]` value will store the Document IDs. |
+| UltraSimpleEditor | `System.Web.HtmlString`<br>`System.String` |
+| Umbraco Usercontrol Wrapper | Depends on data type | You will need to select a type that is appropriate for the output of your editor |
+| Upload field | `System.String` | Will contain a url to the path of the uploaded media item. e.g., `/media/1001/headshot.jpg` |
 | XPath CheckBoxList |  |
 | XPath DropDownList |  |
 
