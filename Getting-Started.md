@@ -148,3 +148,9 @@ public IPublishedContent CmsContent { get; set; }
 The name of the property is not important, but the type is.  *Note that if you have more than one IPublishedContent property in a class, only the first one will get set.*
 
 This property will get set to the node data *that is hydrating the model,* not necessarily the current node's data.  This is especially important when Vault fills out deeper object graphs and/or lists.
+
+# The Mapping Process
+
+When an object is requested to be mapped, this is a high level view of the logic that decides how to fulfil the request. See [Extending Vault]() for more detail about specific property mapping logic and extensibility points.
+
+![Vault Mapping Process](img/vault-mapping-process.png)
