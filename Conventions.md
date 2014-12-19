@@ -1,6 +1,4 @@
-## Auto Mapping
-
-Automapping is an easy way to get started with Vault, as it's easy to map your properties to your objects. It's purely by convention.
+Most of your model binding can be done with convention based mapping. Automapping is an easy way to get started with Vault, as it's easy to map your properties to your objects. It's purely by convention.
 
 ```
     [UmbracoEntity(AutoMap = true)]
@@ -16,11 +14,11 @@ Automapping is an easy way to get started with Vault, as it's easy to map your p
         
         public bool Featured { get; set; }
     }
-
-
 ``` 
 
-## Property Names Map to Aliases
+_Note: AutoMap is defaulted to false, so it is important to set the `UmbracoEntity(AutoMap=true)` setting if you wish to use convention based configuration_
+
+### Property Names Map to Aliases
 
 Property names in an Umbraco view model object should typically map to the alias of the property. For example, consider the following Document Type for a blog post:
 
@@ -44,7 +42,7 @@ Property names in an Umbraco view model object should typically map to the alias
 
 It doesn't matter if the casing of your properties don't match the alias exaclty. Vault performs a case insensitive search when it looks for properties to map to.
 
-## Explicit Property Mapping
+### Explicit Property Mapping
 
 If you need to map to a specific property name (for example, `PostImage` above) you can do this by explicitly declaring the Umbraco property. You may also want to set this as a standard in your projects to explicitly map _all_ properties such that you can create properties that don't get mapped.
 
@@ -63,7 +61,7 @@ To do this, decorate specific properties with the `UmbracoVault.Attributes.Umbra
     }
 ```
 
-## Ignoring with Auto Load
+### Ignoring with Auto Load
 
 If you are using `[UmbracoEntity(AutoMap = true)]`, you may wish to Ignore specific properties from being set. You can do this by setting `[UmbracoIgnoreProperty]` attribute on specific properties you don't want Vault to touch.
 
@@ -80,7 +78,7 @@ If you are using `[UmbracoEntity(AutoMap = true)]`, you may wish to Ignore speci
     }
 ```
 
-## Rendering Macros
+### Rendering Macros
 
 Many of Vault's conventions can be circumvented as needed. As mentioned in the code comments above, we need to apply some special functionality to the Content block in order to ensure the Umbraco macros render correctly. TO do this, we need to give Vault some hints that this property uses the TinyMCE rich text editor. We do this by applying the `UmbracoRichTextProperty` attribute.
 
@@ -95,7 +93,7 @@ Many of Vault's conventions can be circumvented as needed. As mentioned in the c
     }
 ```
 
-## Media Items
+### Media Items
 
 Since Media items are treated differently than documents in Umbraco, we need to inform vault
 to treat them differently as well. First, we need to create our Media objects to map to:
