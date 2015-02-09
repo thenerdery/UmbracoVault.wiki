@@ -1,6 +1,6 @@
 `Vault.Context` is the main entry point for any type of object retrieval using the ORM. Below are some of the main methods you might use for getting items outside of the current Umbraco document/page context.
 
-##Meet the Vault.Context.____ Methods
+## Meet the Vault.Context.____ Methods
 
 - ```T GetCurrent<T>()``` Retrieves a data item for the current node. T is the object type to cast the item to.
 - ```object GetCurrent(Type type)``` Non-generic retrieval of a data item for the current node.
@@ -14,4 +14,4 @@
 - ```IEnumerable<T> GetChildren<T>(int? parentNodeId = null)``` Retrieves all children of the specified NodeId (or the root if no parentNodeId specified) that are of type T.```
 - ```IEnumerable<T> QueryRelative<T>(string query)``` Executes the specified XPath query. (TODO: Example or something)
 
-TODO: describe the context methods in more detail
+<!-- @TODO: describe the context methods in more detail -->

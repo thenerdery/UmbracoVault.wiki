@@ -22,14 +22,14 @@ public class BlogEntryViewModel
 }
 ```
 
-####What are those attributes?
+#### What are those attributes?
 
 `UmbracoEntity` tells Vault that it can create an instance of this class. Setting `AutoMap` to `true` instructs Vault to attempt to fill all properties that have public setters unless they are explicitly ignored using the `UmbracoIgnoreProperty` attribute.
 
 The `UmbracoRichTextProperty` attribute is a special case that instructs Vault to process the property as rich text content, which includes the processing of macros.
 
 
-###Get the content
+### Get the content
 
 You can get hydrated instances of the model into your view several different ways. Here are a few basic examples of explicitly getting hydrated models:
 
@@ -48,7 +48,7 @@ So how does it work? By default, Vault will look at each property type, lower-ca
 Like most conventions in Vault, there are ways to override the default behavior.  More on that later.
 
 
-###Pass it to the view
+### Pass it to the view
 
 Once your have your hydrated instance, simply pass it into your view the normal (MVC) way:
 
@@ -59,7 +59,7 @@ return View(model);
 Of course, this setup requires that we create a controller for every template, even simple ones. That's not helping us at all. Let's fix that below.
 
 
-##Using the Vault Default Controller
+## Using the Vault Default Controller
 
 Vault ships with two default controllers that extend/replace the Umbraco default controller. These controllers make it incredibly fast and easy to wire up strongly-typed view models to views.
 
@@ -76,7 +76,7 @@ DefaultRenderMvcControllerResolver
 		typeof(VaultDefaultGenericController));
 ```
 
-###Create a class
+### Create a class
 
 Let's create a view model (just like above). Note the namespace this time.
 
@@ -98,7 +98,7 @@ namespace MySite.Models.ContentModels
 
 This is less important when your Document Types and Templates having matching aliases, but of course this isn't always the case.
 
-###Register a namespace
+### Register a namespace
 
 Now, let's register the namespace and assembly with Vault *(Note: in the upcoming version of Vault, this step will likely be removed)*.
 
@@ -108,7 +108,7 @@ Vault.RegisterViewModelNamespace(
 	"MySiteAssembly");
 ```
 
-###Create the view
+### Create the view
 
 Finally, we can create our template, called `BlogEntry` in Umbraco:
 
@@ -126,7 +126,7 @@ Finally, we can create our template, called `BlogEntry` in Umbraco:
 
 ```
 
-###An important note
+### An important note
 
 By default, your view probably had something like this at the top:
 
