@@ -132,7 +132,6 @@ If you created a template with the document type above, you'll already have a .c
     &lt;img src="@Model.HeadlineImage.Url" alt="@Model.HeadlineImage.Alt"/&gt;
 }
 @Html.Raw(Model.BodyContent)
-
 </pre>
 
 ### 9. View the page
