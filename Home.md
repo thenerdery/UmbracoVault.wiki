@@ -2,6 +2,7 @@
 
 For beginners, please read through these
 
+ * [Crash Course](https://github.com/kensykora/UmbracoVault/wiki/Crash-Course-Walkthrough)
  * [Basic Usage Example](https://github.com/kensykora/UmbracoVault/wiki/Getting-Started)
  * [Conventions](https://github.com/kensykora/UmbracoVault/wiki/Conventions)
  * [Vault Context](https://github.com/kensykora/UmbracoVault/wiki/Vault.Context)
