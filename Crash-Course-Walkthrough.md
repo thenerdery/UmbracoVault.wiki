@@ -10,15 +10,15 @@ Create a new Web Application in Visual Studio. Select the "Empty" template with 
 
 Go through the typical process of getting Umbraco 6 running via NuGet.
 
-```
-PM> install-package UmbracoCms -Version 6.2.1
+```PowerShell
+PM> Install-Package UmbracoCms -Version 6.2.1
 ```
 
 ### 3. Change default template to Razor
 
 Open `/config/umbracoSettings.config` and change the `defaultRenderingEngine` to Mvc:
 
-```
+```xml
 ...
 <templates>
   ...
@@ -48,7 +48,7 @@ Publish the document.
  
 ### 5. Install Vault
 
-```
+```PowerShell
 PM> Nuget.exe Sources Add -Name NerderyNuget -Source https://nuget.nerderylabs.com/nuget
 PM> Install-Package UmbracoVault -Source NerderyNuget
 ```
@@ -57,7 +57,7 @@ PM> Install-Package UmbracoVault -Source NerderyNuget
  
 In Visual Studio, create a new view model class called `BasicContentViewModel.cs` in your site.
 
-```
+```cs
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -88,7 +88,7 @@ namespace WebApplication1
 
  In your `Global.asax.cs` file, Register the view model namespace like so:
 
-```
+```cs
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -122,7 +122,6 @@ namespace WebApplication1
 If you created a template with the document type above, you'll already have a .cshtml file in the Views directory. Include this in your VS project and have it look like this:
 
 <pre>
-
 @model WebApplication1.BasicContentViewModel
 @{
     Layout = null;
