@@ -50,7 +50,7 @@ Publish the document.
 
 ```
 PM> Nuget.exe Sources Add -Name NerderyNuget -Source https://nuget.nerderylabs.com/nuget
-PM> Install-Package UmbracoVault -IncludePrerelease -Source NerderyNuget
+PM> Install-Package UmbracoVault -Source NerderyNuget
 ```
 
 ### 6. Create View Model
