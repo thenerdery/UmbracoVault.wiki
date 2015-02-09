@@ -140,11 +140,12 @@ This is necessary when using Umbraco's default controller, but it is not necessa
 
 ###Hold on, what if I need Umbraco node information in my View Model?
 
-There are a variety of reasons one might need Umbraco node information available. The fastest way to get this information in a Vault-hydrated view model is to add a property like this:
+There are a variety of reasons one might need Umbraco node information available. The fastest way to get this information in a Vault-hydrated view model is to add a property like this to your model class:
 
 ```
 public IPublishedContent CmsContent { get; set; }
 ```
+
 The name of the property is not important, but the type is.  *Note that if you have more than one IPublishedContent property in a class, only the first one will get set.*
 
 This property will get set to the node data *that is hydrating the model,* not necessarily the current node's data.  This is especially important when Vault fills out deeper object graphs and/or lists.
