@@ -109,7 +109,7 @@ namespace WebApplication1
             DefaultRenderMvcControllerResolver
                 .Current
                 .SetDefaultControllerType(
-                    typeof(VaultDefaultGenericController));
+                    typeof(VaultRenderMvcController));
 
             Vault.RegisterViewModelNamespace("WebApplication1", "WebApplication1");
         }
