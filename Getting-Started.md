@@ -59,7 +59,7 @@ return CurrentTemplate(model);
 ### Full Example
 
 ```csharp
-public class HomePageController : RenderMvcController
+public class BlogEntryController : RenderMvcController
 {
     public override ActionResult Index(RenderModel model)
     {
