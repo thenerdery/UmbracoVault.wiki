@@ -67,13 +67,13 @@ Here's how to get started.
 
 ###Default Controller Setup
 
-In your `OnApplicationStarting` event (often found in a class extending UmbracoApplication), place the following code:
+In your `ApplicationStarting` event (often found in a class extending ApplicationEventHandler), place the following code:
 
 ```
 DefaultRenderMvcControllerResolver
 	.Current
 	.SetDefaultControllerType(
-		typeof(VaultDefaultGenericController));
+		typeof(VaultRenderMvcController));
 ```
 
 ### Create a class
