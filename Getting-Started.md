@@ -134,7 +134,7 @@ By default, your view probably had something like this at the top:
 @inherits Umbraco.Web.Mvc.UmbracoTemplatePage
 ```
 
-This is necessary when using Umbraco's default controller, but it is not necessary (or correct) when using the `VaultDefaultGenericController` (although it *is* necessary when using the `VaultDefaultRenderController`).
+This is necessary when using Umbraco's default controller, but it is not necessary (or correct) when using the `VaultRenderMvcController`.
 
 **You will get a runtime error** if you leave the `@inherits ... UmbracoTemplatePage` code at the top of any view in the render chain (including your parent templates).  Simply remove it and be happy you no longer have to deal with it.
 
