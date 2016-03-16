@@ -10,7 +10,7 @@ Content | content | Richtext editor
 
 We can create a class for this document type:
 
-```
+```csharp
 [UmbracoEntity(AutoMap = true)]
 public class BlogEntryViewModel
 {
@@ -33,12 +33,12 @@ The `UmbracoRichTextProperty` attribute is a special case that instructs Vault t
 
 You can get hydrated instances of the model into your view several different ways. Here are a few basic examples of explicitly getting hydrated models:
 
-```
+```csharp
 // Gets a BlogEntry hydrated from the current Node Id
 var model = Vault.Context.GetCurrent<BlogEntryViewModel>();
 ```
 
-```
+```csharp
 // Gets a BlogEntry hydrated from a specific Node Id
 var model = Vault.Context.GetContentById<BlogEntryViewModel>(myNodeId);
 ```
@@ -50,14 +50,29 @@ Like most conventions in Vault, there are ways to override the default behavior.
 
 ### Pass it to the view
 
-Once your have your hydrated instance, simply pass it into your view the normal (MVC) way:
+Once your have your hydrated instance, simply pass it into your view:
 
-```
-return View(model);
+```csharp
+return CurrentTemplate(model);
 ```
 
+### Full Example
+
+```csharp
+public class HomePageController : RenderMvcController
+{
+    public override ActionResult Index(RenderModel model)
+    {
+        var vm = Vault.Context.GetCurrent<BlogEntryViewModel>();
+
+        // Perform additional manipulation to the view model here
+        vm.AdditionalProperty = "This is a test";
+
+        return CurrentTemplate(vm);
+    }
+}
+```
 Of course, this setup requires that we create a controller for every template, even simple ones. That's not helping us at all. Let's fix that below.
-
 
 ## Using the Vault Default Controller
 
@@ -69,7 +84,7 @@ Here's how to get started.
 
 In your `ApplicationStarting` event (often found in a class extending ApplicationEventHandler), place the following code:
 
-```
+```csharp
 DefaultRenderMvcControllerResolver
 	.Current
 	.SetDefaultControllerType(
@@ -80,7 +95,7 @@ DefaultRenderMvcControllerResolver
 
 Let's create a view model (just like above). Note the namespace this time.
 
-```
+```csharp
 namespace MySite.Models.ContentModels 
 {
 	[UmbracoEntity(AutoMap = true)]
@@ -94,6 +109,7 @@ namespace MySite.Models.ContentModels
 	}
 }
 ```
+
 **An important note about naming conventions:** the Vault generic controller will take the name of the current *template*, append the text "ViewModel" and try to create that type using the currently-registered namespaces (see next step).  This means that when using the Vault default controllers, it is important that the name of the View Model matches the Template Alias, not the Document Type Alias. 
 
 This is less important when your Document Types and Templates having matching aliases, but of course this isn't always the case.
@@ -102,7 +118,7 @@ This is less important when your Document Types and Templates having matching al
 
 Now, let's register the namespace and assembly with Vault *(Note: in the upcoming version of Vault, this step will likely be removed)*.
 
-```
+```csharp
 Vault.RegisterViewModelNamespace(
 	"MySite.Models.ContentModels", 
 	"MySiteAssembly");
@@ -112,7 +128,7 @@ Vault.RegisterViewModelNamespace(
 
 Finally, we can create our template, called `BlogEntry` in Umbraco:
 
-```
+```csharp
 @model MySite.Models.ContentModels.BlogEntryPage
 @{
     Layout = "MainLayout.cshtml";
@@ -130,7 +146,7 @@ Finally, we can create our template, called `BlogEntry` in Umbraco:
 
 By default, your view probably had something like this at the top:
 
-```
+```csharp
 @inherits Umbraco.Web.Mvc.UmbracoTemplatePage
 ```
 
@@ -142,7 +158,7 @@ This is necessary when using Umbraco's default controller, but it is not necessa
 
 There are a variety of reasons one might need Umbraco node information available. The fastest way to get this information in a Vault-hydrated view model is to add a property like this to your model class:
 
-```
+```csharp
 public IPublishedContent CmsContent { get; set; }
 ```
 
