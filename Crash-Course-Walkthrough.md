@@ -103,18 +103,18 @@ public class CustomApplicationEventHandler : ApplicationEventHandler
 
 If you created a template with the document type above, you'll already have a .cshtml file in the Views directory. Include this in your VS project and have it look like this:
 
-<pre>
+```html
 @model WebApplication1.BasicContentViewModel
 @{
     Layout = null;
 }
-&lt;h1&gt;@Model.Headline&lt;/h1&gt;
+<h1>@Model.Headline</h1>
 @if (Model.HeadlineImage != null)
 {
-    &lt;img src="@Model.HeadlineImage.Url" alt="@Model.HeadlineImage.Alt"/&gt;
+    <img src="@Model.HeadlineImage.Url" alt="@Model.HeadlineImage.Alt"/>
 }
 @Html.Raw(Model.BodyContent)
-</pre>
+```
 
 ### 9. View the page
 
