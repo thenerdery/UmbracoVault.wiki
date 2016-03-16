@@ -15,4 +15,4 @@ In this case, Vault will create the HomePageViewModel instance as you would expe
 
 For a deeper understanding of how Vault determines how to hydrate properties, including nested types, see the section on Type Handlers below.
 
-***A word of caution:*** Vault currently has no depth limits for hydrating object graphs. This comes up less often with view models, but keep in mind that deep graphs or recursion could cause performance problems and/or infinite loops.  Future versions of Vault may include limits and opt-outs for such situations.*
+***A word of caution:*** Vault currently has no depth limits for hydrating object graphs. This comes up less often with view models, but keep in mind that deep graphs or recursion could cause performance problems and/or infinite loops.  Future versions of Vault may include limits and opt-outs for such situations.
