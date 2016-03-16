@@ -11,7 +11,7 @@ Create a new Web Application in Visual Studio. Select the "Empty" template with 
 Go through the typical process of getting Umbraco 6 running via NuGet.
 
 ```PowerShell
-PM> Install-Package UmbracoCms -Version 6.2.1
+PM> Install-Package UmbracoCms -Version 6.2.5
 ```
 
 ### 3. Change default template to Razor
@@ -49,8 +49,8 @@ Publish the document.
 ### 5. Install Vault
 
 ```PowerShell
-PM> Nuget.exe Sources Add -Name NerderyNuget -Source https://nuget.nerderylabs.com/nuget
-PM> Install-Package UmbracoVault -Source NerderyNuget
+PM> Nuget.exe Sources Add -Name UmbracoVaultBuild -Source https://ci.appveyor.com/nuget/umbracovault-5m6ate96gcwx -UserName <appveyoremail> -Password <appveyorpassword>
+PM> Install-Package UmbracoVault -Source UmbracoVaultBuild
 ```
 
 ### 6. Create View Model
@@ -86,33 +86,15 @@ namespace WebApplication1
 
 ### 7. Register Vault Controllers
 
- In your `Global.asax.cs` file, Register the view model namespace like so:
+Create the following class to register your view model namespace, and set the default render MVC controller for Umbraco to Umbraco Vault's default controller.:
 
 ```cs
-using System;
-using System.Collections.Generic;
-using System.Linq;
-
-using Umbraco.Web;
-using Umbraco.Web.Mvc;
-
-using UmbracoVault;
-using UmbracoVault.Controllers;
-
-namespace WebApplication1
+public class CustomApplicationEventHandler : ApplicationEventHandler
 {
-    public partial class Global : UmbracoApplication
+    protected override void ApplicationStarting(UmbracoApplicationBase umbracoApplication, ApplicationContext applicationContext)
     {
-        protected override void OnApplicationStarting(object sender, EventArgs e)
-        {
-            base.OnApplicationStarting(sender, e);
-            DefaultRenderMvcControllerResolver
-                .Current
-                .SetDefaultControllerType(
-                    typeof(VaultRenderMvcController));
-
-            Vault.RegisterViewModelNamespace("WebApplication1", "WebApplication1");
-        }
+        Vault.RegisterViewModelNamespace("MyProject.ViewModels", "MyProject");
+        DefaultRenderMvcControllerResolver.Current.SetDefaultControllerType(typeof(VaultRenderMvcController));
     }
 }
 ```
