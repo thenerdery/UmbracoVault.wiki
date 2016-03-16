@@ -93,7 +93,7 @@ public class CustomApplicationEventHandler : ApplicationEventHandler
 {
     protected override void ApplicationStarting(UmbracoApplicationBase umbracoApplication, ApplicationContext applicationContext)
     {
-        Vault.RegisterViewModelNamespace("MyProject.ViewModels", "MyProject");
+        Vault.RegisterViewModelNamespace("WebApplication1.ViewModels", "WebApplication1");
         DefaultRenderMvcControllerResolver.Current.SetDefaultControllerType(typeof(VaultRenderMvcController));
     }
 }
