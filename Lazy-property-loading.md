@@ -6,6 +6,6 @@ Configure during app start.  (Technically can be done any time.)
 
 `ClassConstructor.SetInstanceFactory(new ProxyInstanceFactory());`
 
-Lazy mapping will be enabled for all properties marked as virtual on your POCOs.  Properties not marked virtual will be eager mapped as usual.
+**Lazy mapping will be enabled for all properties marked as virtual** on your POCOs.  Properties not marked virtual will be eager mapped as usual.
 
 [Related Issue](https://github.com/thenerdery/UmbracoVault/issues/6)
