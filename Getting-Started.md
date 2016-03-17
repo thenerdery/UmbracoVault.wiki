@@ -128,7 +128,7 @@ Vault.RegisterViewModelNamespace(
 
 Finally, we can create our template, called `BlogEntry` in Umbraco:
 
-```csharp
+```html
 @model MySite.Models.ContentModels.BlogEntryPage
 @{
     Layout = "MainLayout.cshtml";
