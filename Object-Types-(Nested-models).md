@@ -2,7 +2,7 @@ Consider the following scenario: let's say we have a HomePage doc type (and asso
 
 Here's how we might want our view model to look:
 
-```
+```csharp
 [UmbracoEntity(AutoMap = true)]
 public class HomePageViewModel
 {
