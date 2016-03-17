@@ -26,7 +26,7 @@ public class WebsiteUser
 
 These can be accessed directly or via mapped objects on your Umbraco document POCOs or pulled from Vault directly.
 
-```csharp
+```html
 @using UmbracoVault
 @model MembersViewModel
 @{
@@ -47,6 +47,9 @@ These can be accessed directly or via mapped objects on your Umbraco document PO
         <td>@me.LastName</td>
     </tr>
 </table>
+```
+
 Hardcoded load by id is same as from ViewModel:
+```
 @(me.FirstName == Model.User.FirstName && me.LastName == Model.User.LastName && me.Age == Model.User.Age)
 ```
