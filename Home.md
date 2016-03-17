@@ -9,6 +9,7 @@ For beginners, please read through these
  * [Object Types](Object-Types-(Nested-models))
  * [Arrays and Collections](Arrays-and-Collections)
  * [Media Objects](Media-Objects)
+ * [Lazy property loading](Lazy-property-loading)
 
 For a full list of supported core data types and Umbraco data type editors, see [Core Data Type Grid](Umbraco-Data-Type---C%23-Data-Type-Grid)
 
