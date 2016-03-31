@@ -44,9 +44,11 @@ When in doubt or running into issues, _anything_ will map to `System.String` so 
 | XPath DropDownList | `Object`<br>`System.Int32` | Where Object is an `UmbracoEntity` decorated ORM object. `int` value will be the document ID |
 
 ## Nullable Data Types
+_since 1.2.0_  
 In addition to the above core data types, a nullable data type has been added since [v1.2.0](https://github.com/thenerdery/UmbracoVault/releases/tag/1.2.0). Any of the above data types that are basic types or structs can be instantiated via Nullables. (e.g., `DateTime?` or `int?`)
 
 ## JSON Data
+_since 1.2.0_  
 Vault can map JSON data by using the attribute `[UmbracoJsonProperty(typeof(MySerializableJsonObject))]` as an attribute on your properties. Newtonsoft.Json is used to perform deserialization. Here's an example:
 
 ```csharp
@@ -56,7 +58,7 @@ Vault can map JSON data by using the attribute `[UmbracoJsonProperty(typeof(MySe
         public string Name { get; set; }
 
         // This will map the JSON object 
-        //  { "Latitude": 44.986656, "Longitude": -93.258133 }
+        //   { "Latitude": 44.986656, "Longitude": -93.258133 }
         // to this LatLngCoordinates object for the document property "LatLng"
         [UmbracoJsonProperty(typeof(LatLngCoordinates))]
         public LatLngCoordinates LatLng { get; set; }
