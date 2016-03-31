@@ -46,6 +46,29 @@ When in doubt or running into issues, _anything_ will map to `System.String` so 
 ## Nullable Data Types
 In addition to the above core data types, a nullable data type has been added since [v1.2.0](https://github.com/thenerdery/UmbracoVault/releases/tag/1.2.0). Any of the above data types that are basic types or structs can be instantiated via Nullables. (e.g., `DateTime?` or `int?`)
 
+## JSON Data
+Vault can map JSON data by using the attribute `[UmbracoJsonProperty(typeof(MySerializableJsonObject))]` as an attribute on your properties. Newtonsoft.Json is used to perform deserialization. Here's an example:
+
+```csharp
+    [UmbracoEntity(AutoMap = true)]
+    public class Location
+    {
+        public string Name { get; set; }
+
+        // This will map the JSON object 
+        //  { "Latitude": 44.986656, "Longitude": -93.258133 }
+        // to this LatLngCoordinates object for the document property "LatLng"
+        [UmbracoJsonProperty(typeof(LatLngCoordinates))]
+        public LatLngCoordinates LatLng { get; set; }
+    }
+
+    public class LatLngCoordinates
+    {
+        public double Latitude { get; set; }
+
+        public double Longitude { get; set; }
+    }
+```
 ## Notes
 
 Note that these are documented for Umbraco _property editors_. Meaning, they do not necessarily have the same names as the default data type objects that exist in the Umbraco database and come as defaults in a vanilla Umbraco instance. For example, an Umbraco Data Type object of "Dropdown" has a property editor of "Dropdown list" but multiple "Dropdown list" data type objects can be created. We support all instances of data type objects using these given type _editors_. 
