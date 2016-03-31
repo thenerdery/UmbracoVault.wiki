@@ -43,6 +43,9 @@ When in doubt or running into issues, _anything_ will map to `System.String` so 
 | XPath CheckBoxList | `IEnumerable<Object>`<br>`System.Int32[]` | Where Object is an `UmbracoEntity` decorated ORM object. Currently only supported with CSV output (not XML output) |
 | XPath DropDownList | `Object`<br>`System.Int32` | Where Object is an `UmbracoEntity` decorated ORM object. `int` value will be the document ID |
 
+## Nullable Data Types
+In addition to the above core data types, a nullable data type has been added since [v1.2.0](https://github.com/thenerdery/UmbracoVault/releases/tag/1.2.0). Any of the above data types that are basic types or structs can be instantiated via Nullables. (e.g., `DateTime?` or `int?`)
+
 ## Notes
 
 Note that these are documented for Umbraco _property editors_. Meaning, they do not necessarily have the same names as the default data type objects that exist in the Umbraco database and come as defaults in a vanilla Umbraco instance. For example, an Umbraco Data Type object of "Dropdown" has a property editor of "Dropdown list" but multiple "Dropdown list" data type objects can be created. We support all instances of data type objects using these given type _editors_. 
