@@ -53,7 +53,7 @@ Vault expects `IEnumerable<T>` and `IList<T>` in models to have `T` be a C# clas
 
 #### Example
 
-For this MultiNode Treepicker backed property, the following object would map to it:
+For this MultiNode Treepicker backed property, set to store "Data as CSV", the following object would map to it:
 
 ![Array Property Editor](img/objects.png)
 
